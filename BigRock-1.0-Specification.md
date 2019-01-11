@@ -62,3 +62,9 @@ BigRock is <u><b>NOT</b></u> responsible for the following tasks:
 * Serializing and deserializing the polygonal mesh data
 
 These tasks are the responsibility of the engine that is integrating / wrapping BigRock.
+
+# Other Questions I Have Asked Myself
+## Q. Will polygonization be implemented using the GPU?
+Not yet. 1.0 will purely focus on getting things working, so all implementation will be CPU bound. Optimization and computational magic tricks come later.
+## Q. What algorithm will be used to produce terrain?
+Ideally, I want to allow the use of either [Marching Cubes](http://paulbourke.net/geometry/polygonise/) or [Surface Nets](https://developer.arm.com/docs/100587/latest/geometry-shaders/isosurfaces/surface-nets), but both of these have different data structures needed, and 1.0 should be focused on one solution at a time. Surface Nets is much simpler, faster, and produces less triangles, so it will be implemented first.
