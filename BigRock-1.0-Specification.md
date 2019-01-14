@@ -25,7 +25,6 @@ BigRock should be able to perform the following tasks:
 * Define a subdivision level for terrain detail.
 * Cast a ray onto the terrain and return information, such as the material index, of where it landed.
 * Perform [CSG](https://en.wikipedia.org/wiki/Constructive_solid_geometry) operations with convex primitive shapes, such as cubes, spheres, capsules, rectangles, and cylinders.
-* ~~Compile under c++98 standards.~~ <sup>Reconsidering language choice</sup>
 * Function on Windows, Linux, and OSX.
 
 # Non-Functional Requirements
