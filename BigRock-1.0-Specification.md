@@ -59,6 +59,7 @@ BigRock is <u><b>NOT</b></u> responsible for the following tasks:
 * Calculating CSG operations on the polygonal mesh data
 * Ray casting on the polygonal mesh data
 * Serializing and deserializing the polygonal mesh data
+* Generating navigation meshes
 
 These tasks are the responsibility of the engine that is integrating / wrapping BigRock.
 
