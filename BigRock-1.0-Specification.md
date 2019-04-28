@@ -19,6 +19,7 @@ BigRock should be able to perform the following tasks:
     * Vertices
     * Indices
     * Vertex normals
+    * Texture coordinates
     * Surface material indexes
 * Update the polygonal mesh if the terrain data is modified.
 * Divide polygon faces by material index.
