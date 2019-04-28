@@ -3,7 +3,7 @@ This document describes the milestones for the release of BigRock 1.0. This incl
 
 # Goals
 To narrow the design scope of BigRock, a set of general goals must be written to communicate the direction of development. The goals of BigRock, as a terrain library, are:
-* To perform fast terrain polygonization and deformation
+* To perform fast terrain deformation and terrain mesh generation.
 * To be simple and concise, requiring minimal specialized experience or knowledge in spatial data structures and mesh construction
 * To be decoupled from existing engines, such as Unity and Unreal, to allow maximum compatibility
 * To require low amounts of effort to attach to an existing engine
@@ -30,9 +30,9 @@ BigRock should be able to perform the following tasks:
 
 # Non-Functional Requirements
 Along with performing the previously defined tasks, BigRock should perform under the following conditions on an low spec computer:
-* Terrain data modification can happen at least 60 times per second
-* Polygon mesh modification can happen at least 30 times per second
-* Memory consumption of terrain should remain under 1 GB for a sufficiently detailed landscape of at least 10km<sup>3</sup>. This memory limit extends to:
+* Terrain data modification process at least 60 times per second
+* Polygon mesh updates process at least 30 times per second
+* Memory consumption of terrain should remain under 1 GB for a sufficiently detailed landscape of at least 1km<sup>3</sup>. This memory limit extends to:
     * Terrain data
     * Polygonal mesh data
 
@@ -65,7 +65,11 @@ BigRock is <u><b>NOT</b></u> responsible for the following tasks:
 These tasks are the responsibility of the engine that is integrating / wrapping BigRock.
 
 # Other Questions I Have Asked Myself
-## Q. Will polygonization be implemented using the GPU?
-Not yet. 1.0 will purely focus on getting things working, so all implementation will be CPU bound. Optimization and computational magic tricks come later.
+## Q. Will terrain operations and mesh generation be implemented using OpenCL/Cuda?
+1.0 will focus on hammering out functioning code that produces airtight, manifold terrain meshes. Once both the storage structure and meshing algorithm are sufficiently accurate, they can be translated to OpenCL C.<br>
+<br>
+I don't have an NVIDIA card, so I can't really test CUDA code yet.
 ## Q. What algorithm will be used to produce terrain?
-Ideally, I want to allow the use of either [Marching Cubes](http://paulbourke.net/geometry/polygonise/) or [Surface Nets](https://developer.arm.com/docs/100587/latest/geometry-shaders/isosurfaces/surface-nets), but both of these have different data structures needed, and 1.0 should be focused on one solution at a time. Surface Nets is much simpler, faster, and produces less triangles, so it will be implemented first.
+I plan on implementing multiple algorithms for mesh generation, including Marching Cubes and Surface Nets. These will be implemented by extending an abstract class named Polygoniser, which has a single method that takes a cell and returns the resulting mesh from its children.
+## Q. Will BigRock be available for (insert engine name)?
+After BigRock reaches a stable 1.0 release, I will begin writing wrappers for the Unity engine, the Unreal engine, and the Godot engine. Later on, I will also release a specification for writing wrappers for other engines, including custom engines.
