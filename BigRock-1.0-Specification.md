@@ -49,13 +49,16 @@ To ensure that BigRock stays portable and compatible with as many platforms, eng
     * Surface material index
 * Modifying the polygonal mesh data when terrain data is modified
 * Ray casting on the terrain data
-* Serializing and deserializing the terrain data
+* Serializing and deserializing the terrain data and tool objects
 
 BigRock is <u><b>NOT</b></u> responsible for the following tasks:
 * Rendering the terrain data or the polygonal mesh data
 * Shading/lighting the terrain data or the polygonal mesh data
 * Handling collisions with the terrain data or the polygonal mesh data
-* Saving the terrain data or the polygonal mesh data
+* Saving the terrain data or the polygonal mesh data to disk
+* Transferring the terrain data or polygonal mesh data over a network
+* Discerning the type of serialized data received from a file or from over the network
+* Serializing non-BigRock types
 * Calculating CSG operations using complex shapes on the terrain data
 * Calculating CSG operations on the polygonal mesh data
 * Ray casting on the polygonal mesh data
