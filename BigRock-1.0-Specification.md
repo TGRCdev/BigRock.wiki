@@ -71,8 +71,8 @@ These tasks are the responsibility of the engine that is integrating / wrapping 
 ## Q. Will terrain operations and mesh generation be implemented using OpenCL/Cuda?
 1.0 will focus on hammering out functioning code that produces airtight, manifold terrain meshes. Once both the storage structure and meshing algorithm are sufficiently accurate, they can be translated to OpenCL C.<br>
 <br>
-I don't have an NVIDIA card, so I can't really test CUDA code yet.
+~~I don't have an NVIDIA card, so I can't really test CUDA code yet.~~ I do now!
 ## Q. What algorithm will be used to produce terrain?
-I plan on implementing multiple algorithms for mesh generation, including Marching Cubes and Surface Nets. These will be implemented by extending an abstract class named Polygoniser, which has a single method that takes a cell and returns the resulting mesh from its children.
+I plan on implementing multiple algorithms for mesh generation, including Marching Cubes and Surface Nets. These will be implemented by extending an abstract class named TerrainMesher, which has a single method that takes a cell and returns the resulting mesh from its children.
 ## Q. Will BigRock be available for (insert engine name)?
 After BigRock reaches a stable 1.0 release, I will begin writing wrappers for the Unity engine, the Unreal engine, and the Godot engine. Later on, I will also release a specification for writing wrappers for other engines, including custom engines.
